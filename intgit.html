@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI/CD e Git - Guia de Estudos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --vinho: #39070d;
+    --vermelho-escuro: #5b0b16;
+    --vermelho: #a3162b;
+    --vermelho-claro: #c3263d;
+    --rosa: #fde8eb;
+    --fundo: #fff5f6;
+    --texto: #29191c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.7;
+}
+
+/* MENU */
+
+header {
+    background: var(--vinho);
+    color: white;
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: "Manrope", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #ff9eaa;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ff9eaa;
+}
+
+/* CAPA */
+
+.hero {
+    background: linear-gradient(
+        130deg,
+        var(--vinho),
+        var(--vermelho-escuro),
+        var(--vermelho-claro)
+    );
+    color: white;
+    padding: 80px 25px;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: 65px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #ff9eaa;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 18px;
+    color: #ffe8eb;
+}
+
+.etiqueta {
+    border: 1px solid #ffffff66;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* CONTEÚDO */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.introducao {
+    background: white;
+    border: 1px solid #f0d7db;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.introducao h2 {
+    color: var(--vermelho-escuro);
+}
+
+section {
+    margin: 50px 0;
+    scroll-margin-top: 90px;
+}
+
+.titulo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.numero {
+    background: linear-gradient(
+        140deg,
+        var(--vermelho-claro),
+        var(--vermelho-escuro)
+    );
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+h2 {
+    font-family: "Manrope", sans-serif;
+    color: var(--vermelho-escuro);
+}
+
+h3 {
+    color: var(--vermelho);
+    font-family: "Manrope", sans-serif;
+}
+
+.card {
+    background: white;
+    border: 1px solid #f0d7db;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px #5b0b160c;
+}
+
+.card p {
+    margin: 10px 0;
+}
+
+.card li {
+    margin-bottom: 8px;
+}
+
+.card li::marker {
+    color: var(--vermelho-claro);
+}
+
+/* QUADROS */
+
+.colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.mini-card {
+    background: var(--fundo);
+    border: 1px solid #f0d7db;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.mini-card h3 {
+    margin-top: 0;
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+}
+
+.beneficios li {
+    background: var(--fundo);
+    border: 1px solid #f0d7db;
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--vermelho-escuro);
+    font-weight: 600;
+}
+
+.beneficios li::before {
+    content: "✓ ";
+    color: var(--vermelho-claro);
+    font-weight: bold;
+}
+
+/* COMANDOS */
+
+.comandos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.comando {
+    background: var(--fundo);
+    border: 1px solid #f0d7db;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+code {
+    background: var(--vermelho-escuro);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+}
+
+/* DESTAQUE */
+
+.destaque {
+    background: var(--rosa);
+    border-left: 5px solid var(--vermelho-claro);
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* FONTES */
+
+.fontes li {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.fontes a {
+    color: var(--vermelho);
+}
+
+/* RODAPÉ */
+
+footer {
+    background: var(--vinho);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer a {
+    color: #ff9eaa;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 700px) {
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .colunas,
+    .comandos {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 430px) {
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body id="inicio">
+
+<header>
+    <div class="nav">
+        <div class="logo">GUIA<span>.DEV</span></div>
+
+        <nav>
+            <a href="#cicd">CI/CD</a>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#git">Git</a>
+            <a href="#comandos">Comandos</a>
+            <a href="#fontes">Fontes</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <span class="etiqueta">DESENVOLVIMENTO DE SOFTWARE</span>
+
+        <h1>CI/CD <span>& Git</span></h1>
+
+        <p>
+            Entenda como a automação, o controle de versões
+            e a colaboração ajudam equipes a desenvolver,
+            testar e entregar software com mais qualidade.
+        </p>
+    </div>
+</div>
+
+<main>
+
+<div class="introducao">
+    <h2>Visão geral</h2>
+
+    <p>
+        CI/CD e Git são conceitos importantes no desenvolvimento
+        moderno. O CI/CD automatiza etapas repetitivas do processo
+        de entrega, enquanto o Git registra o histórico do código
+        e permite que várias pessoas trabalhem no mesmo projeto
+        de forma organizada.
+    </p>
+</div>
+
+<!-- 1 -->
+
+<section id="cicd">
+    <div class="titulo">
+        <span class="numero">01</span>
+        <h2>O que é CI/CD?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            CI/CD é a sigla em inglês para Continuous Integration
+            (Integração Contínua) e Continuous Delivery/Deployment
+            (Entrega/Implantação Contínua).
+        </p>
+
+        <p>
+            Seu propósito é otimizar e acelerar o ciclo de vida
+            do desenvolvimento de software.
+        </p>
+
+        <p>
+            A <b>Integração Contínua (CI)</b> é a prática de integrar,
+            de forma automática e frequente, mudanças a um
+            repositório de código-fonte compartilhado.
+        </p>
+
+        <div class="colunas">
+            <div class="mini-card">
+                <h3>Entrega contínua</h3>
+                <p>
+                    O código validado permanece pronto para ser
+                    publicado em produção. Normalmente, uma pessoa
+                    precisa aprovar o lançamento final.
+                </p>
+            </div>
+
+            <div class="mini-card">
+                <h3>Implantação contínua</h3>
+                <p>
+                    As alterações aprovadas pelos testes são
+                    lançadas automaticamente no ambiente
+                    de produção.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2 -->
+
+<section id="beneficios">
+    <div class="titulo">
+        <span class="numero">02</span>
+        <h2>Quais são os benefícios do CI/CD?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O CI/CD implementa práticas DevOps com o objetivo
+            de acelerar a entrega de software sem comprometer
+            sua qualidade.
+        </p>
+
+        <ul class="beneficios">
+            <li>Lançamentos mais rápidos</li>
+            <li>Redução de riscos</li>
+            <li>Revisões mais curtas</li>
+            <li>Melhor qualidade do código</li>
+            <li>Entrega facilitada</li>
+            <li>Correção rápida de bugs</li>
+            <li>Infraestrutura eficiente</li>
+            <li>Progresso mensurável</li>
+            <li>Feedback mais rápido</li>
+            <li>Colaboração e comunicação</li>
+            <li>Mais criatividade</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 3 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">03</span>
+        <h2>Diferenças entre CI e CD</h2>
+    </div>
+
+    <div class="card">
+        <div class="colunas">
+            <div class="mini-card">
+                <h3>CI — Integração Contínua</h3>
+                <p>
+                    Foca em juntar, compilar e testar frequentemente
+                    as mudanças de código no repositório.
+                </p>
+            </div>
+
+            <div class="mini-card">
+                <h3>CD — Entrega/Implantação</h3>
+                <p>
+                    Garante que o código validado esteja pronto
+                    para produção ou seja publicado automaticamente.
+                </p>
+            </div>
+        </div>
+
+        <div class="destaque">
+            <b>Resumo:</b> CI integra e verifica as mudanças.
+            CD cuida de deixá-las prontas para entrega ou
+            de implantá-las.
+        </div>
+    </div>
+</section>
+
+<!-- 4 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">04</span>
+        <h2>Como o CI/CD melhora a qualidade?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O CI/CD melhora a qualidade do software ao automatizar
+            builds, testes e entregas. Assim, os bugs são encontrados
+            mais cedo e diminuem as falhas causadas por atualizações
+            manuais.
+        </p>
+
+        <ul>
+            <li>Identificação antecipada de erros.</li>
+            <li>Testes frequentes e automatizados.</li>
+            <li>Redução de falhas manuais.</li>
+            <li>Entregas mais confiáveis.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 5 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">05</span>
+        <h2>Como o CI/CD melhora a colaboração?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O CI/CD facilita a colaboração porque automatiza
+            integrações, testes e entregas em um repositório
+            compartilhado.
+        </p>
+
+        <p>
+            Os desenvolvedores recebem feedback mais rápido,
+            identificam incompatibilidades cedo e conseguem
+            coordenar melhor suas alterações.
+        </p>
+
+        <p>
+            Isso reduz conflitos de código e evita que problemas
+            se acumulem até o final do projeto.
+        </p>
+    </div>
+</section>
+
+<!-- 6 -->
+
+<section id="pipeline">
+    <div class="titulo">
+        <span class="numero">06</span>
+        <h2>O que é um pipeline de CI/CD?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            É uma sequência automatizada de etapas que leva
+            uma alteração do código até sua validação e
+            possível publicação.
+        </p>
+
+        <div class="colunas">
+            <div class="mini-card">
+                <h3>1. Alteração e envio</h3>
+                <p>
+                    O desenvolvedor envia o código ao repositório.
+                </p>
+            </div>
+
+            <div class="mini-card">
+                <h3>2. Build</h3>
+                <p>
+                    A aplicação é compilada ou empacotada.
+                </p>
+            </div>
+
+            <div class="mini-card">
+                <h3>3. Testes</h3>
+                <p>
+                    Testes automáticos verificam o funcionamento.
+                </p>
+            </div>
+
+            <div class="mini-card">
+                <h3>4. Deploy</h3>
+                <p>
+                    O software é preparado ou publicado.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">07</span>
+        <h2>Controle de versão e CI/CD</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O controle de versão, como o Git, organiza e registra
+            as alterações do projeto.
+        </p>
+
+        <p>
+            Cada mudança enviada ao repositório pode acionar
+            automaticamente pipelines de compilação, testes
+            e implantação.
+        </p>
+    </div>
+</section>
+
+<!-- 8 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">08</span>
+        <h2>Ferramentas e tecnologias usadas em CI/CD</h2>
+    </div>
+
+    <div class="card">
+        <ul>
+            <li><b>Versionamento:</b> Git.</li>
+            <li><b>Automação:</b> GitHub Actions, GitLab CI/CD e Jenkins.</li>
+            <li><b>Testes:</b> ferramentas de testes automatizados.</li>
+            <li><b>Containers:</b> Docker.</li>
+            <li><b>Infraestrutura:</b> ferramentas de gerenciamento e GitOps.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 9 -->
+
+<section id="git">
+    <div class="titulo">
+        <span class="numero">09</span>
+        <h2>O que é Git e por que é usado?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O Git é um sistema de controle de versões distribuído,
+            gratuito e de código aberto, criado em 2005 por
+            Linus Torvalds.
+        </p>
+
+        <p>
+            Ele registra o histórico de alterações dos arquivos
+            de um projeto, permitindo acompanhar mudanças e
+            recuperar versões anteriores.
+        </p>
+    </div>
+</section>
+
+<!-- 10 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">10</span>
+        <h2>Como o Git difere de outros sistemas?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            A principal diferença é que o Git é distribuído (DVCS).
+            Cada desenvolvedor mantém uma cópia completa do
+            repositório e de seu histórico na própria máquina.
+        </p>
+
+        <p>
+            Já sistemas centralizados tradicionais, como SVN
+            e CVS, dependem mais diretamente de um servidor
+            central.
+        </p>
+    </div>
+</section>
+
+<!-- 11 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">11</span>
+        <h2>O que é um repositório Git?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            Um repositório Git é a pasta de um projeto onde
+            o Git acompanha os arquivos e guarda o histórico
+            das alterações.
+        </p>
+
+        <p>
+            Ele funciona como um diário de bordo, registrando
+            quem mudou o quê e quando a mudança aconteceu.
+        </p>
+    </div>
+</section>
+
+<!-- 12 -->
+
+<section id="comandos">
+    <div class="titulo">
+        <span class="numero">12</span>
+        <h2>Principais comandos do Git</h2>
+    </div>
+
+    <div class="card">
+        <div class="comandos">
+            <div class="comando">
+                <code>git status</code>
+                Mostra o estado dos arquivos.
+            </div>
+
+            <div class="comando">
+                <code>git add</code>
+                Prepara alterações para o commit.
+            </div>
+
+            <div class="comando">
+                <code>git commit</code>
+                Registra alterações no histórico.
+            </div>
+
+            <div class="comando">
+                <code>git push</code>
+                Envia commits ao repositório remoto.
+            </div>
+
+            <div class="comando">
+                <code>git pull</code>
+                Busca e integra alterações remotas.
+            </div>
+
+            <div class="comando">
+                <code>git branch</code>
+                Lista ou cria branches.
+            </div>
+
+            <div class="comando">
+                <code>git switch</code>
+                Troca de branch.
+            </div>
+
+            <div class="comando">
+                <code>git merge</code>
+                Integra alterações de outra branch.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 13 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">13</span>
+        <h2>O que é um commit?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            Um commit é como um ponto de salvamento ou uma
+            fotografia do estado atual do projeto.
+        </p>
+
+        <p>
+            Ele registra as alterações, o autor, a data e
+            uma mensagem explicando o que foi feito.
+        </p>
+    </div>
+</section>
+
+<!-- 14 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">14</span>
+        <h2>O que é um branch?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            Um branch é uma linha independente de desenvolvimento.
+            Permite criar funcionalidades, corrigir bugs ou
+            realizar testes sem alterar diretamente o código
+            principal do projeto.
+        </p>
+    </div>
+</section>
+
+<!-- 15 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">15</span>
+        <h2>O que é merge e como é realizado?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            Merge é o processo de integrar as alterações
+            desenvolvidas em uma branch a outra.
+        </p>
+
+        <p>
+            Primeiro, o desenvolvedor muda para a branch
+            que receberá as alterações. Depois, executa:
+        </p>
+
+        <p>
+            <code>git merge nome-da-branch</code>
+        </p>
+
+        <p>
+            A branch de destino é atualizada com as mudanças
+            integradas.
+        </p>
+    </div>
+</section>
+
+<!-- 16 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">16</span>
+        <h2>O que é um conflito de merge?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            Um conflito acontece quando duas branches alteram
+            o mesmo trecho de um arquivo de maneiras diferentes,
+            ou quando uma branch edita um arquivo e outra o exclui.
+        </p>
+
+        <p>
+            O Git não consegue decidir automaticamente qual
+            versão deve prevalecer.
+        </p>
+
+        <h3>Como resolver?</h3>
+
+        <ul>
+            <li>Abrir os arquivos indicados pelo Git.</li>
+            <li>Analisar as alterações feitas nas branches.</li>
+            <li>Escolher ou combinar o conteúdo correto.</li>
+            <li>Salvar o arquivo corrigido.</li>
+            <li>Executar git add para marcar a resolução.</li>
+            <li>Finalizar o merge, quando necessário.</li>
+        </ul>
+
+        <div class="destaque">
+            Um conflito não significa necessariamente que
+            o projeto está quebrado. É um aviso para que
+            o desenvolvedor escolha como combinar as mudanças.
+        </div>
+    </div>
+</section>
+
+<!-- 17 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">17</span>
+        <h2>O que é GitHub e como se relaciona com Git?</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            O GitHub é uma plataforma na nuvem para hospedar
+            repositórios de código e colaborar em projetos
+            de software.
+        </p>
+
+        <p>
+            O Git é o sistema de controle de versão que
+            registra o histórico do código no computador.
+        </p>
+
+        <div class="destaque">
+            Git é a ferramenta de versionamento.
+            GitHub é a plataforma que hospeda repositórios
+            Git e facilita o trabalho em equipe.
+        </div>
+    </div>
+</section>
+
+<!-- 18 -->
+
+<section>
+    <div class="titulo">
+        <span class="numero">18</span>
+        <h2>Boas práticas para trabalhar com Git em equipe</h2>
+    </div>
+
+    <div class="card">
+        <ul>
+            <li>Faça commits pequenos e frequentes.</li>
+            <li>Escreva mensagens claras nos commits.</li>
+            <li>Use branches para cada tarefa.</li>
+            <li>Atualize seu código frequentemente.</li>
+            <li>Revise as alterações antes de integrá-las.</li>
+            <li>Resolva conflitos com atenção.</li>
+            <li>Não envie senhas ou informações secretas ao repositório.</li>
+            <li>Mantenha testes e documentação atualizados.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- FONTES -->
+
+<section id="fontes">
+    <div class="titulo">
+        <span class="numero">19</span>
+        <h2>Fontes de pesquisa</h2>
+    </div>
+
+    <div class="card">
+        <ol class="fontes">
+            <li>
+                <a href="https://www.redhat.com/pt-br/topics/devops/what-is-ci-cd" target="_blank">
+                    Red Hat — O que é CI/CD?
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.dio.me/articles/quais-sao-os-beneficios-da-cicd" target="_blank">
+                    DIO — Benefícios do CI/CD
+                </a>
+            </li>
+
+            <li>
+                <a href="https://aws.amazon.com/pt/what-is/ci-cd/" target="_blank">
+                    AWS — O que é CI/CD?
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.snowflake.com/en/fundamentals/understanding-ci-cd-pipelines/" target="_blank">
+                    Snowflake — Pipelines CI/CD
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.fortinet.com/br/resources/cyberglossary/ci-cd" target="_blank">
+                    Fortinet — CI/CD
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.ibm.com/br-pt/think/topics/ci-cd" target="_blank">
+                    IBM — CI/CD
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.atlassian.com/br/git/tutorials/what-is-git" target="_blank">
+                    Atlassian — O que é Git?
+                </a>
+            </li>
+
+            <li>
+                <a href="https://pt.stackoverflow.com/questions/8315/quais-as-diferen%C3%A7as-entre-git-svn-e-cvs" target="_blank">
+                    Stack Overflow — Git, SVN e CVS
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.gitkraken.com/learn/git/tutorials/what-is-a-git-repository" target="_blank">
+                    GitKraken — Repositório Git
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.freecodecamp.org/portuguese/news/10-comandos-do-git-que-todo-desenvolvedor-deveria-conhecer/" target="_blank">
+                    freeCodeCamp — Comandos Git
+                </a>
+            </li>
+
+            <li>
+                <a href="https://docs.github.com/pt/pull-requests/reference/commits" target="_blank">
+                    GitHub Docs — Commits
+                </a>
+            </li>
+
+            <li>
+                <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" target="_blank">
+                    Pro Git — Branches
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.atlassian.com/br/git/tutorials/using-branches/git-merge" target="_blank">
+                    Atlassian — Git Merge
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.atlassian.com/br/git/tutorials/using-branches/merge-conflicts" target="_blank">
+                    Atlassian — Conflitos de Merge
+                </a>
+            </li>
+
+            <li>
+                <a href="https://docs.github.com/pt/get-started/start-your-journey/what-is-github" target="_blank">
+                    GitHub Docs — O que é GitHub?
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.dio.me/articles/7-boas-praticas-com-git-para-times-de-desenvolvimento-abf1c885120d" target="_blank">
+                    DIO — Boas práticas com Git
+                </a>
+            </li>
+        </ol>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h3 style="color:white;">CI/CD & Git</h3>
+    <p>Guia de estudos — Desenvolvimento de Software</p>
+    <a href="#inicio">Voltar ao início ↑</a>
+</footer>
+
+</body>
+</html>
